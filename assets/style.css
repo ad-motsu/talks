@@ -82,12 +82,39 @@ ul.talks { list-style: none; padding: 0; margin: 0; }
 body.presenting .site-header, body.presenting .site-footer { display: none; }
 body.presenting .talk-tools { opacity: .25; transition: opacity .2s; }
 body.presenting .talk-tools:hover { opacity: 1; }
-body.presenting .content { max-width: 1100px; font-size: 1.6rem; line-height: 1.6; }
-body.presenting .talk-page h1 { font-size: 3rem; min-height: 30vh; display: flex; align-items: flex-end; }
-body.presenting .talk-page h2 { font-size: 2.4rem; border-top: none; margin-top: 75vh; padding-top: 6vh; }
+body.presenting .content { max-width: 1100px; line-height: 1.6; }
+body.presenting .talk-page h1 { min-height: 30vh; display: flex; align-items: flex-end; }
+body.presenting .talk-page h2 { border-top: none; margin-top: 75vh; padding-top: 6vh; }
 body.presenting .talk-page h1, body.presenting .talk-page h2 { scroll-margin-top: 0; }
-body.presenting .talk-page table { font-size: 1.1rem; }
 body.presenting .talk-page img { max-height: 42vh; width: auto; margin: 8px auto; }
 body.presenting .talk-page li { margin: 2px 0; }
 body.presenting .talk-page h2 + ul { line-height: 1.5; }
 body.presenting .talk-page { padding-bottom: 80vh; }
+
+/* ===== 日本語の改行・文字サイズの統一 ===== */
+/* 文節の途中で折り返さない（対応ブラウザのみ）／行頭禁則を厳しめに */
+.content { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
+.content h1, .content h2, .content h3 { text-wrap: balance; line-height: 1.35; }
+
+/* 通常表示の文字サイズ：本文 1rem を基準に見出しを段階的に */
+.talk-page { font-size: 1rem; }
+.talk-page h1 { font-size: 2rem; }
+.talk-page h2 { font-size: 1.5rem; }
+.talk-page h3 { font-size: 1.2rem; margin-top: 28px; }
+.talk-page table, .talk-page pre, .talk-page code { font-size: .95em; }
+.talk-page pre { background: rgba(127,127,127,.12); padding: 12px 16px; border-radius: 6px; overflow-x: auto; line-height: 1.8; }
+.talk-page pre code { background: none; padding: 0; }
+/* 写真のキャプション（日本語の斜体は崩れるので立体＋小さめ・薄め） */
+.talk-page em { font-style: normal; }
+.talk-page p:has(> em:only-child) { color: var(--muted); font-size: .9em; text-align: center; margin-top: -4px; }
+
+/* 発表モードの文字サイズ：本文 1.6rem を基準に同じ比率で拡大 */
+body.presenting .content { font-size: 1.6rem; }
+body.presenting .talk-page h1 { font-size: 3.2rem; }
+body.presenting .talk-page h2 { font-size: 2.4rem; }
+body.presenting .talk-page h3 { font-size: 1.9rem; margin-top: 1.2em; }
+body.presenting .talk-page table,
+body.presenting .talk-page pre,
+body.presenting .talk-page code { font-size: .9em; }
+body.presenting .talk-page p:has(> em:only-child) { font-size: .75em; }
+.talk-page pre code, body.presenting .talk-page pre code { font-size: 1em; }
