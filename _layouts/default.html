@@ -13,9 +13,59 @@
     <span class="site-desc">{{ site.description }}</span>
     <a class="gh" href="https://github.com/ad-motsu/talks">GitHub</a>
   </header>
-  <main class="content">
+  {% assign is_talk = false %}
+  {% if page.path contains 'README.md' and page.dir != '/' %}{% assign is_talk = true %}{% endif %}
+  {% if is_talk %}
+  <nav class="talk-tools" aria-label="資料ツール">
+    <button type="button" id="copy-ai" data-src="{{ page.dir | append: 'llm.txt' | relative_url }}">📋 AI用テキストをコピー</button>
+    <a href="{{ page.dir | append: 'llm.txt' | relative_url }}">📄 テキスト版</a>
+    <a href="https://github.com/ad-motsu/talks/tree/main{{ page.dir }}">GitHub</a>
+    <button type="button" id="present">🖥 発表モード</button>
+    <span id="tool-msg" role="status"></span>
+  </nav>
+  {% endif %}
+  <main class="content{% if is_talk %} talk-page{% endif %}">
     {{ content }}
   </main>
+  {% if is_talk %}
+  <script>
+  (function () {
+    var msg = document.getElementById('tool-msg');
+    function say(t) { msg.textContent = t; setTimeout(function () { msg.textContent = ''; }, 2500); }
+
+    // AI用テキスト（llm.txt）をクリップボードへ
+    document.getElementById('copy-ai').addEventListener('click', function () {
+      fetch(this.dataset.src).then(function (r) { return r.text(); })
+        .then(function (t) { return navigator.clipboard.writeText(t); })
+        .then(function () { say('コピーしました'); })
+        .catch(function () { say('コピーできませんでした。テキスト版を開いてください'); });
+    });
+
+    // 発表モード：文字を大きくし、見出しごとに1画面。Space / → / ↓ で次、Shift+Space / ← / ↑ で前
+    var body = document.body;
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.talk-page h1, .talk-page h2'));
+    document.getElementById('present').addEventListener('click', function () {
+      body.classList.toggle('presenting');
+      this.textContent = body.classList.contains('presenting') ? '✕ 発表モード終了' : '🖥 発表モード';
+    });
+    function current() {
+      var y = window.scrollY + 10, idx = 0;
+      heads.forEach(function (h, i) { if (h.offsetTop <= y) idx = i; });
+      return idx;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!body.classList.contains('presenting')) return;
+      var next = ['ArrowRight', 'ArrowDown', 'PageDown'].indexOf(e.key) >= 0 || (e.key === ' ' && !e.shiftKey);
+      var prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) >= 0 || (e.key === ' ' && e.shiftKey);
+      if (e.key === 'Escape') { document.getElementById('present').click(); return; }
+      if (!next && !prev) return;
+      e.preventDefault();
+      var i = Math.max(0, Math.min(heads.length - 1, current() + (next ? 1 : -1)));
+      window.scrollTo({ top: heads[i].offsetTop, behavior: 'smooth' });
+    });
+  })();
+  </script>
+  {% endif %}
   <footer class="site-footer">
     &copy; {{ site.time | date: '%Y' }} {{ site.author }}
   </footer>

@@ -59,3 +59,33 @@ ul.talks { list-style: none; padding: 0; margin: 0; }
 .content th, .content td { border: 1px solid var(--line); padding: 4px 10px; }
 .content iframe, .content embed { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; }
 .content code { background: rgba(127,127,127,.15); padding: 1px 4px; border-radius: 4px; }
+
+/* 発表ページのツールバー */
+.talk-tools {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  max-width: 860px; margin: 0 auto; padding: 8px 20px;
+  background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem;
+}
+.talk-tools a, .talk-tools button {
+  font: inherit; color: var(--fg); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; text-decoration: none;
+}
+.talk-tools a:hover, .talk-tools button:hover { border-color: var(--accent); color: var(--accent); }
+#tool-msg { color: var(--muted); }
+
+/* 発表ページ本文 */
+.talk-page h2 { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
+.talk-page img { display: block; margin: 16px auto; border-radius: 6px; }
+
+/* 発表モード：見出しごとに1画面・大きい文字 */
+body.presenting .site-header, body.presenting .site-footer { display: none; }
+body.presenting .talk-tools { opacity: .25; transition: opacity .2s; }
+body.presenting .talk-tools:hover { opacity: 1; }
+body.presenting .content { max-width: 1100px; font-size: 1.6rem; line-height: 1.6; }
+body.presenting .talk-page h1 { font-size: 3rem; min-height: 30vh; display: flex; align-items: flex-end; }
+body.presenting .talk-page h2 { font-size: 2.4rem; border-top: none; margin-top: 75vh; padding-top: 6vh; }
+body.presenting .talk-page h1, body.presenting .talk-page h2 { scroll-margin-top: 0; }
+body.presenting .talk-page table { font-size: 1.1rem; }
+body.presenting .talk-page img { max-height: 70vh; width: auto; }
+body.presenting .talk-page { padding-bottom: 80vh; }

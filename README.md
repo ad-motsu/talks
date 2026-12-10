@@ -7,7 +7,9 @@ ad-motsu の登壇・LT資料置き場です。
 ## 資料一覧
 
 <!-- TALKS:START -->
-_まだ資料はありません。_
+| 日付 | イベント | タイトル | 形式 | 資料 |
+| --- | --- | --- | --- | --- |
+| 2026-12-10 | [yokohama.sre #0](https://yokohama-sre.connpass.com/event/411796/) | [レガシー環境の中でがんばる（仮）](./2026/2026-12-10-yokohama-sre-0/) | LT | [フォルダ](./2026/2026-12-10-yokohama-sre-0/) |
 <!-- TALKS:END -->
 
 ## 構成
@@ -27,11 +29,18 @@ talks/
 ## 資料の追加手順
 
 1. `_template/` をコピーして `年/YYYY-MM-DD-イベント名/` フォルダを作る
-2. スライド（`slides.pdf` など）を置き、`README.md` を書き換える
+2. `README.md` に本文を書く（画像は `images/` に置き、alt に内容を書く）。スライドPDFがあれば一緒に置く
 3. `_data/talks.yml` に1件追加する
 4. push する
    - README の「資料一覧」は GitHub Actions が自動更新
    - 一覧ページは GitHub Pages が自動で再ビルド
+
+### 1ページ資料とAI用テキスト
+
+- 各フォルダの `README.md` が、そのまま1ページの資料（文字と画像を縦に流す形）になります
+- ページ上部の「🖥 発表モード」で文字が大きくなり、Space / → で見出しごとに送れます
+- 同じフォルダの `llm.txt` は README.md の中身をそのまま出すテキスト版です。「📋 AI用テキストをコピー」でAIに貼り付けられます
+- 全資料の目次は https://ad-motsu.github.io/talks/llms.txt
 
 Speaker Deck や Docswell にだけ置いている資料は、フォルダを作らず `talks.yml` に `slides:` のURLだけ書けば一覧に載ります。
 

@@ -1,0 +1,10 @@
+---
+layout: null
+---
+{% capture page_url %}{{ site.url }}{{ site.baseurl }}{{ page.dir }}{% endcapture %}<!--
+これは登壇資料のテキスト版です（AIに読み込ませる用）。
+Web版: {{ page_url }}
+画像は含まれていません。画像の内容は ![説明](ファイル名) の「説明」部分に書いてあります。
+-->
+
+{% include_relative README.md %}

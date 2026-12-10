@@ -1,0 +1,10 @@
+---
+layout: null
+---
+{% assign talks = site.data.talks | sort: "date" | reverse %}# Talks — ad-motsu の登壇・LT資料
+
+> 登壇・LTで使った資料の一覧です。各資料のテキスト版（llm.txt）をそのままAIに読み込ませられます。
+
+## 資料
+{% for t in talks %}
+- [{{ t.title }}]({% if t.path %}{{ site.url }}{{ site.baseurl }}/{{ t.path }}/llm.txt{% else %}{{ t.slides }}{% endif %}): {{ t.date | date: "%Y-%m-%d" }} {{ t.event }}{% if t.type %}（{{ t.type }}）{% endif %}{% endfor %}

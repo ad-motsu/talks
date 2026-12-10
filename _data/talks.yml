@@ -12,4 +12,10 @@
 #   video: https://www.youtube.com/watch?v=xxxx     # アーカイブ動画（任意）
 #   tags: [AWS, EventBridge]
 
-[]
+- date: 2026-12-10
+  event: "yokohama.sre #0"
+  event_url: https://yokohama-sre.connpass.com/event/411796/
+  title: レガシー環境の中でがんばる（仮）
+  type: LT
+  path: 2026/2026-12-10-yokohama-sre-0
+  tags: [SRE, レガシー]
