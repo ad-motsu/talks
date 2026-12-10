@@ -48,7 +48,10 @@
       body.classList.toggle('presenting');
       this.textContent = body.classList.contains('presenting') ? '✕ 発表モード終了' : '🖥 発表モード';
     });
+    // 連打してもスクロール中の位置に引きずられないよう、送った先を覚えておく
+    var target = null, lastKey = 0;
     function current() {
+      if (target !== null && Date.now() - lastKey < 1200) return target;
       var y = window.scrollY + 10, idx = 0;
       heads.forEach(function (h, i) { if (h.offsetTop <= y) idx = i; });
       return idx;
@@ -61,6 +64,7 @@
       if (!next && !prev) return;
       e.preventDefault();
       var i = Math.max(0, Math.min(heads.length - 1, current() + (next ? 1 : -1)));
+      target = i; lastKey = Date.now();
       window.scrollTo({ top: heads[i].offsetTop, behavior: 'smooth' });
     });
   })();
