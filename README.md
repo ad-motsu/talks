@@ -9,7 +9,7 @@ ad-motsu の登壇・LT資料置き場です。
 <!-- TALKS:START -->
 | 日付 | イベント | タイトル | 形式 | 資料 |
 | --- | --- | --- | --- | --- |
-| 2026-12-10 | [yokohama.sre #0](https://yokohama-sre.connpass.com/event/411796/) | [レガシー環境の中でがんばる（仮）](./2026/2026-12-10-yokohama-sre-0/) | LT | [フォルダ](./2026/2026-12-10-yokohama-sre-0/) |
+| 2026-12-10 | [yokohama.sre #0](https://yokohama-sre.connpass.com/event/411796/) | [レガシー環境の中でAIをがんばってつかう](./2026/2026-12-10-yokohama-sre-0/) | LT | [フォルダ](./2026/2026-12-10-yokohama-sre-0/) |
 <!-- TALKS:END -->
 
 ## 構成
