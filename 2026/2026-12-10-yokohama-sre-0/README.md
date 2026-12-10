@@ -2,6 +2,10 @@
 
 〜AIを自由に使えない現場では、ひと昔前のやり方が今も効く〜
 
+![この資料のページ（https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/）を開くQRコード](images/qr.png)
+
+*[https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/](https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/)*
+
 | 項目 | 内容 |
 | --- | --- |
 | イベント | [yokohama.sre #0](https://yokohama-sre.connpass.com/event/411796/)（テーマ：「キラキラしていない SRE の話」） |
@@ -116,3 +120,9 @@ Copilotとして使える機能は、そんなに多くない。
 **最新を使えない現場では、ひと昔前のやり方がまだ現役。**
 
 古い知見は残しつつ、個人では最新を追うの二足のわらじを履くと活かせる
+
+資料はこちら（AI用テキストもページ上部からコピーできます）
+
+![この資料のページ（https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/）を開くQRコード](images/qr.png)
+
+*[https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/](https://ad-motsu.github.io/talks/2026/2026-12-10-yokohama-sre-0/)*

@@ -118,3 +118,7 @@ body.presenting .talk-page pre,
 body.presenting .talk-page code { font-size: .9em; }
 body.presenting .talk-page p:has(> em:only-child) { font-size: .75em; }
 .talk-page pre code, body.presenting .talk-page pre code { font-size: 1em; }
+
+/* QRコード：通常表示では小さめ、発表モードでは読み取りやすい大きさに */
+.talk-page img[src$="qr.png"] { width: 200px; height: auto; border-radius: 4px; }
+body.presenting .talk-page img[src$="qr.png"] { width: auto; height: 34vh; max-height: 34vh; }
