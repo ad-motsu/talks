@@ -1,0 +1,41 @@
+---
+title: Talks
+---
+{% assign talks = site.data.talks | sort: "date" | reverse %}
+
+<h1>登壇・LT資料</h1>
+<p class="lead">これまでの登壇・LTで使った資料をまとめています。</p>
+
+{% if talks.size == 0 %}
+<p class="empty">まだ資料はありません。</p>
+{% else %}
+{% assign current_year = "" %}
+{% for t in talks %}
+  {% assign y = t.date | date: "%Y" %}
+  {% if y != current_year %}
+    {% unless forloop.first %}</ul>{% endunless %}
+    <h2 class="year">{{ y }}</h2>
+    <ul class="talks">
+    {% assign current_year = y %}
+  {% endif %}
+  <li class="talk">
+    <div class="meta">
+      <time datetime="{{ t.date | date: '%Y-%m-%d' }}">{{ t.date | date: "%Y/%m/%d" }}</time>
+      {% if t.type %}<span class="badge">{{ t.type }}</span>{% endif %}
+      {% if t.event_url %}<a class="event" href="{{ t.event_url }}">{{ t.event }}</a>{% else %}<span class="event">{{ t.event }}</span>{% endif %}
+    </div>
+    <div class="title">
+      {% if t.path %}<a href="{{ t.path | append: '/' | relative_url }}">{{ t.title }}</a>
+      {% elsif t.slides %}<a href="{{ t.slides }}">{{ t.title }}</a>
+      {% else %}{{ t.title }}{% endif %}
+    </div>
+    <div class="links">
+      {% if t.slides %}<a href="{{ t.slides }}">スライド</a>{% endif %}
+      {% if t.video %}<a href="{{ t.video }}">動画</a>{% endif %}
+      {% if t.path %}<a href="https://github.com/ad-motsu/talks/tree/main/{{ t.path }}">ソース</a>{% endif %}
+      {% for tag in t.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </div>
+  </li>
+  {% if forloop.last %}</ul>{% endif %}
+{% endfor %}
+{% endif %}

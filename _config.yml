@@ -1,0 +1,24 @@
+title: Talks
+description: ad-motsu の登壇・LT資料置き場
+author: ad-motsu
+url: https://ad-motsu.github.io
+baseurl: /talks
+lang: ja
+
+# フォルダごとの README.md を各発表ページとして表示する
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - scripts
+  - Gemfile
+  - Gemfile.lock

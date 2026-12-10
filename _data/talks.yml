@@ -1,0 +1,15 @@
+# 登壇・LT資料の一覧（README と GitHub Pages の一覧はこのファイルから作られます）
+#
+# 追加するときは、下の例をコピーして先頭に足してください（新しい順に並べ替えは自動）。
+#
+# - date: 2026-12-10                 # 登壇日（必須）
+#   event: JAWS-UG 〇〇支部 #12        # イベント名（必須）
+#   event_url: https://example.connpass.com/event/000000/
+#   title: EventBridgeでアラートを双方向同期した話   # 発表タイトル（必須）
+#   type: LT                         # LT / 登壇 / 勉強会 / 寄稿 など
+#   path: 2026/2026-12-10-jawsug-xx  # このリポジトリ内の資料フォルダ（任意）
+#   slides: https://speakerdeck.com/ad_motsu/xxxx   # 外部スライドURL（任意）
+#   video: https://www.youtube.com/watch?v=xxxx     # アーカイブ動画（任意）
+#   tags: [AWS, EventBridge]
+
+[]

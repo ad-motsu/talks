@@ -1,0 +1,61 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --accent: #0969da;
+  --badge-bg: #ddf4ff;
+  --badge-fg: #0550ae;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #9198a1;
+    --line: #30363d;
+    --accent: #4493f8;
+    --badge-bg: #10284a;
+    --badge-fg: #79c0ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header, .content, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.site-header {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding-top: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.site-title { font-weight: 700; font-size: 1.2rem; color: var(--fg); }
+.site-desc { color: var(--muted); font-size: .9rem; }
+.gh { margin-left: auto; font-size: .9rem; }
+.site-footer { color: var(--muted); font-size: .8rem; padding-top: 32px; padding-bottom: 32px; }
+
+h1 { font-size: 1.8rem; margin: 32px 0 4px; }
+.lead, .empty { color: var(--muted); }
+h2.year { font-size: 1.1rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-top: 32px; }
+
+ul.talks { list-style: none; padding: 0; margin: 0; }
+.talk { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.talk:last-child { border-bottom: none; }
+.meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.meta .event { color: var(--muted); }
+.badge { background: var(--badge-bg); color: var(--badge-fg); border-radius: 999px; padding: 0 8px; font-size: .75rem; font-weight: 600; }
+.title { font-size: 1.1rem; font-weight: 600; margin: 2px 0; }
+.links { display: flex; gap: 12px; flex-wrap: wrap; font-size: .85rem; }
+.tag { color: var(--muted); }
+
+/* 各発表ページ（フォルダの README.md） */
+.content img { max-width: 100%; }
+.content table { border-collapse: collapse; }
+.content th, .content td { border: 1px solid var(--line); padding: 4px 10px; }
+.content iframe, .content embed { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; }
+.content code { background: rgba(127,127,127,.15); padding: 1px 4px; border-radius: 4px; }
